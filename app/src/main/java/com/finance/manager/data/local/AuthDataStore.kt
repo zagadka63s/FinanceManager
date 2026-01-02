@@ -22,6 +22,10 @@ class AuthDataStore(private val context: Context) {
         private val USER_ID = longPreferencesKey("user_id")
         private val USER_EMAIL = stringPreferencesKey("user_email")
         private val USER_NAME = stringPreferencesKey("user_name")
+
+        // налаштування
+        private val CURRENCY = stringPreferencesKey("currency")
+        private val THEME = stringPreferencesKey("theme")
     }
 
     // зберігаємо дані після логіну
@@ -64,4 +68,28 @@ class AuthDataStore(private val context: Context) {
             preferences.clear()
         }
     }
+
+    // налаштування валюти
+    suspend fun saveCurrency(currency: String) {
+        context.dataStore.edit { preferences ->
+            preferences[CURRENCY] = currency
+        }
+    }
+
+    val currency: Flow<String> = context.dataStore.data
+        .map { preferences ->
+            preferences[CURRENCY] ?: "UAH"
+        }
+
+    // налаштування теми
+    suspend fun saveTheme(theme: String) {
+        context.dataStore.edit { preferences ->
+            preferences[THEME] = theme
+        }
+    }
+
+    val theme: Flow<String> = context.dataStore.data
+        .map { preferences ->
+            preferences[THEME] ?: "system"
+        }
 }

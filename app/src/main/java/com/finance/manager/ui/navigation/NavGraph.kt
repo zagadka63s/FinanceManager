@@ -67,7 +67,14 @@ fun NavGraph(
 
         // профіль
         composable(route = Screen.Profile.route) {
-            ProfileScreen()
+            ProfileScreen(
+                onLogout = {
+                    // при виході переходимо на логін та очищаємо весь стек
+                    navController.navigate("login") {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            )
         }
 
         // рахунки
