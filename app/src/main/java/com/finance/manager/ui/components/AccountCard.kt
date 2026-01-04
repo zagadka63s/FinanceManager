@@ -57,13 +57,13 @@ fun AccountCard(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                // верх - іконка та тип
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // іконка рахунку
+
                     Box(
                         modifier = Modifier
                             .size(40.dp)
@@ -79,7 +79,7 @@ fun AccountCard(
                         )
                     }
 
-                    // тип рахунку
+
                     Text(
                         text = getAccountTypeName(account.type),
                         style = MaterialTheme.typography.bodySmall,
@@ -88,7 +88,7 @@ fun AccountCard(
                     )
                 }
 
-                // низ - назва та баланс
+
                 Column {
                     Text(
                         text = account.name,
@@ -111,15 +111,15 @@ fun AccountCard(
     }
 }
 
-// отримуємо градієнт залежно від кольору
+
 private fun getGradientColors(colorHex: String): List<Color> {
     val baseColor = try {
         Color(android.graphics.Color.parseColor(colorHex))
     } catch (e: Exception) {
-        Color(0xFF667EEA) // фіолетовий за замовчуванням
+        Color(0xFF667EEA)
     }
 
-    // створюємо градієнт: базовий колір -> трохи темніший
+
     return listOf(
         baseColor,
         baseColor.copy(
@@ -130,21 +130,21 @@ private fun getGradientColors(colorHex: String): List<Color> {
     )
 }
 
-// іконка залежно від типу рахунку
+
 private fun getAccountIcon(type: AccountType) = when (type) {
     AccountType.CASH -> Icons.Default.Money
     AccountType.CARD -> Icons.Default.CreditCard
     AccountType.BANK -> Icons.Default.AccountBalanceWallet
 }
 
-// назва типу українською
+
 private fun getAccountTypeName(type: AccountType) = when (type) {
     AccountType.CASH -> "Готівка"
     AccountType.CARD -> "Картка"
     AccountType.BANK -> "Рахунок"
 }
 
-// форматування валюти
+
 private fun formatCurrency(amount: Double): String {
     val formatter = NumberFormat.getCurrencyInstance(Locale("uk", "UA"))
     return formatter.format(amount).replace("UAH", "₴")

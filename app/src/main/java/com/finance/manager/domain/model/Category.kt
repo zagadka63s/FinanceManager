@@ -5,10 +5,5 @@ data class Category(
     val name: String,
     val type: TransactionType,
     val icon: String,
-    val color: String // hex колір
+    val color: String
 )
-
-enum class TransactionType {
-    INCOME,    // дохід
-    EXPENSE    // витрата
-}

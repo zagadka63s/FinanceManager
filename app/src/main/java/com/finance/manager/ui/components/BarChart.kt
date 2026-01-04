@@ -28,7 +28,7 @@ fun BarChart(
     modifier: Modifier = Modifier
 ) {
     if (data.isEmpty()) {
-        // якщо немає даних
+
         Box(
             modifier = modifier,
             contentAlignment = Alignment.Center
@@ -43,7 +43,7 @@ fun BarChart(
     }
 
     Column(modifier = modifier) {
-        // легенда
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -51,7 +51,7 @@ fun BarChart(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // дохід
+
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -72,7 +72,7 @@ fun BarChart(
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            // витрата
+
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -92,7 +92,7 @@ fun BarChart(
             }
         }
 
-        // стовпчикова діаграма
+
         val maxValue = data.maxOf { maxOf(it.income, it.expense) }
 
         if (maxValue == 0.0) {
@@ -109,7 +109,7 @@ fun BarChart(
             return
         }
 
-        // ширина одного стовпчика (2 стовпчики на день/місяць + відступ)
+
         val barWidth = 40f
         val spaceBetweenBars = 8f
         val groupSpacing = 32f
@@ -122,16 +122,16 @@ fun BarChart(
         ) {
             Canvas(
                 modifier = Modifier
-                    .width((totalWidth / 3).dp)  // конвертуємо px в dp приблизно
+                    .width((totalWidth / 3).dp)
                     .height(220.dp)
                     .padding(horizontal = 8.dp)
             ) {
-                val chartHeight = size.height - 40f  // залишаємо місце для підписів
+                val chartHeight = size.height - 40f
 
                 data.forEachIndexed { index, periodData ->
                     val xOffset = index * (barWidth * 2 + spaceBetweenBars + groupSpacing)
 
-                    // стовпчик доходу (зелений)
+
                     val incomeHeight = if (maxValue > 0) {
                         (periodData.income / maxValue * chartHeight).toFloat()
                     } else 0f
@@ -143,7 +143,7 @@ fun BarChart(
                         cornerRadius = CornerRadius(4f, 4f)
                     )
 
-                    // стовпчик витрати (червоний)
+
                     val expenseHeight = if (maxValue > 0) {
                         (periodData.expense / maxValue * chartHeight).toFloat()
                     } else 0f
@@ -155,7 +155,7 @@ fun BarChart(
                         cornerRadius = CornerRadius(4f, 4f)
                     )
 
-                    // підпис дня/місяця
+
                     drawIntoCanvas { canvas ->
                         val paint = Paint().apply {
                             color = android.graphics.Color.GRAY

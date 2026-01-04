@@ -16,7 +16,7 @@ interface TransactionDao {
     @Delete
     suspend fun delete(transaction: TransactionEntity)
 
-    // всі транзакції користувача (через рахунок)
+
     @Query("""
         SELECT t.* FROM transactions t
         INNER JOIN accounts a ON t.accountId = a.id
@@ -25,7 +25,7 @@ interface TransactionDao {
     """)
     fun getAll(userId: Long): Flow<List<TransactionEntity>>
 
-    // транзакції за період
+
     @Query("""
         SELECT t.* FROM transactions t
         INNER JOIN accounts a ON t.accountId = a.id
@@ -34,7 +34,7 @@ interface TransactionDao {
     """)
     fun getByDateRange(userId: Long, startDate: Long, endDate: Long): Flow<List<TransactionEntity>>
 
-    // транзакції по категорії
+
     @Query("""
         SELECT t.* FROM transactions t
         INNER JOIN accounts a ON t.accountId = a.id
@@ -43,7 +43,7 @@ interface TransactionDao {
     """)
     fun getByCategory(userId: Long, categoryId: Long): Flow<List<TransactionEntity>>
 
-    // останні N транзакцій
+
     @Query("""
         SELECT t.* FROM transactions t
         INNER JOIN accounts a ON t.accountId = a.id
@@ -53,7 +53,7 @@ interface TransactionDao {
     """)
     fun getRecent(userId: Long, limit: Int): Flow<List<TransactionEntity>>
 
-    // підрахунок суми за типом та період
+
     @Query("""
         SELECT SUM(t.amount) FROM transactions t
         INNER JOIN accounts a ON t.accountId = a.id

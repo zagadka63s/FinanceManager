@@ -22,7 +22,7 @@ interface AccountDao {
     @Query("SELECT * FROM accounts WHERE id = :accountId LIMIT 1")
     suspend fun getById(accountId: Long): AccountEntity?
 
-    // підрахунок загального балансу
+
     @Query("SELECT SUM(balance) FROM accounts WHERE userId = :userId")
     fun getTotalBalance(userId: Long): Flow<Double?>
 }

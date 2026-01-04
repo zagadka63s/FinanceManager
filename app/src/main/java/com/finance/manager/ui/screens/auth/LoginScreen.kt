@@ -43,7 +43,7 @@ fun LoginScreen(
 
     var passwordVisible by remember { mutableStateOf(false) }
 
-    // якщо успішно залогінились - переходимо на головну
+
     LaunchedEffect(authState.isSuccess) {
         if (authState.isSuccess) {
             viewModel.resetAuthState()
@@ -51,10 +51,10 @@ fun LoginScreen(
         }
     }
 
-    // показуємо помилку в snackbar
+
     if (authState.error != null) {
         LaunchedEffect(authState.error) {
-            // тут можна показати snackbar
+
             viewModel.resetAuthState()
         }
     }
@@ -80,7 +80,7 @@ fun LoginScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // заголовок
+
             Text(
                 text = "Вітаємо! 👋",
                 style = MaterialTheme.typography.displaySmall,
@@ -98,7 +98,7 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(48.dp))
 
-            // біла картка з формою
+
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
@@ -111,7 +111,7 @@ fun LoginScreen(
                     modifier = Modifier.padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // email поле
+
                     OutlinedTextField(
                         value = loginForm.email,
                         onValueChange = { viewModel.onLoginEmailChange(it) },
@@ -142,7 +142,7 @@ fun LoginScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // пароль поле
+
                     OutlinedTextField(
                         value = loginForm.password,
                         onValueChange = { viewModel.onLoginPasswordChange(it) },
@@ -185,7 +185,7 @@ fun LoginScreen(
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // кнопка входу
+
                     Button(
                         onClick = { viewModel.login() },
                         modifier = Modifier
@@ -211,7 +211,7 @@ fun LoginScreen(
                         }
                     }
 
-                    // показуємо помилку
+
                     if (authState.error != null) {
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
@@ -226,7 +226,7 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // кнопка реєстрації
+
             TextButton(onClick = onNavigateToRegister) {
                 Text(
                     text = "Ще немає акаунту? ",

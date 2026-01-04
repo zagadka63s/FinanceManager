@@ -27,7 +27,7 @@ fun HomeScreen(
     val addTransactionState by viewModel.addTransactionState.collectAsState()
     var showBottomSheet by remember { mutableStateOf(false) }
 
-    // ініціалізуємо форму при відкритті bottom sheet
+
     LaunchedEffect(showBottomSheet) {
         if (showBottomSheet) {
             viewModel.initAddTransactionForm()
@@ -36,7 +36,7 @@ fun HomeScreen(
 
     Scaffold(
         floatingActionButton = {
-            // FAB для додавання транзакції
+
             FloatingActionButton(
                 onClick = { showBottomSheet = true },
                 containerColor = MaterialTheme.colorScheme.primary
@@ -49,7 +49,7 @@ fun HomeScreen(
         }
     ) { padding ->
         if (uiState.isLoading) {
-            // показуємо індикатор завантаження
+
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -66,12 +66,12 @@ fun HomeScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // картка балансу
+
                 item {
                     BalanceCard(balance = uiState.totalBalance)
                 }
 
-                // статистика за місяць
+
                 item {
                     MonthStatsCard(
                         income = uiState.monthIncome,
@@ -79,7 +79,7 @@ fun HomeScreen(
                     )
                 }
 
-                // заголовок останніх транзакцій
+
                 item {
                     if (uiState.recentTransactions.isNotEmpty()) {
                         Text(
@@ -91,10 +91,10 @@ fun HomeScreen(
                     }
                 }
 
-                // список останніх транзакцій
+
                 if (uiState.recentTransactions.isEmpty()) {
                     item {
-                        // заглушка, якщо немає транзакцій
+
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -120,7 +120,7 @@ fun HomeScreen(
                     items(uiState.recentTransactions) { transaction ->
                         TransactionItem(
                             transaction = transaction,
-                            // поки заглушки для категорії, в наступних кроках отримуватимемо з БД
+
                             categoryName = "Категорія",
                             categoryIcon = "restaurant",
                             categoryColor = "#FF6B6B"
@@ -131,7 +131,7 @@ fun HomeScreen(
             }
         }
 
-        // bottom sheet для додавання транзакції
+
         if (showBottomSheet) {
             AddTransactionBottomSheet(
                 state = addTransactionState,

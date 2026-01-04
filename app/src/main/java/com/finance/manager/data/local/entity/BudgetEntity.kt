@@ -23,11 +23,11 @@ import java.util.Date
 data class BudgetEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
-    val userId: Long,          // id користувача
+    val userId: Long,
     val categoryId: Long,
     val amount: Double,
     val period: String,
-    val startDate: Long // timestamp
+    val startDate: Long
 )
 
 fun BudgetEntity.toDomain() = Budget(

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: Finance Manager Android App\n\nAndroid application for personal finance management with the following features:\n- User authentication and registration\n- Account management\n- Transaction tracking (income/expenses)\n- Budget planning and monitoring\n- Financial statistics and charts\n- Category-based expense tracking\n\nTech stack:\n- Kotlin\n- Jetpack Compose\n- Room Database\n- Hilt Dependency Injection\n- MVVM Architecture\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

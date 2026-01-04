@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-// стан UI для профілю
+
 data class ProfileUiState(
     val isLoading: Boolean = false,
     val userName: String = "",
@@ -25,7 +25,7 @@ class ProfileViewModel @Inject constructor(
     private val userRepository: UserRepository
 ) : ViewModel() {
 
-    // об'єднуємо всі дані профілю в один стан
+
     val uiState: StateFlow<ProfileUiState> = combine(
         authDataStore.userName,
         authDataStore.userEmail,
@@ -44,21 +44,21 @@ class ProfileViewModel @Inject constructor(
         initialValue = ProfileUiState(isLoading = true)
     )
 
-    // зміна валюти
+
     fun updateCurrency(currency: String) {
         viewModelScope.launch {
             authDataStore.saveCurrency(currency)
         }
     }
 
-    // зміна теми
+    
     fun updateTheme(theme: String) {
         viewModelScope.launch {
             authDataStore.saveTheme(theme)
         }
     }
 
-    // вихід з акаунту
+
     fun logout(onLogoutComplete: () -> Unit) {
         viewModelScope.launch {
             authDataStore.logout()

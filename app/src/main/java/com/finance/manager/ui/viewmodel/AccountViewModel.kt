@@ -11,18 +11,18 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-// стан екрану рахунків
+
 data class AccountsUiState(
     val accounts: List<Account> = emptyList(),
     val isLoading: Boolean = true
 )
 
-// стан форми додавання рахунку
+
 data class AddAccountState(
     val name: String = "",
     val balance: String = "",
     val type: AccountType = AccountType.CARD,
-    val color: String = "#667EEA", // фіолетовий за замовчуванням
+    val color: String = "#667EEA",
     val icon: String = "account_balance_wallet",
     val nameError: String? = null,
     val balanceError: String? = null
@@ -34,14 +34,14 @@ class AccountViewModel @Inject constructor(
     private val authDataStore: AuthDataStore
 ) : ViewModel() {
 
-    // ID поточного користувача
+
     private val currentUserId: Flow<Long> = authDataStore.userId.map { it ?: 1L }
 
-    // стан UI
+
     private val _uiState = MutableStateFlow(AccountsUiState())
     val uiState: StateFlow<AccountsUiState> = _uiState.asStateFlow()
 
-    // стан форми додавання
+
     private val _addAccountState = MutableStateFlow(AddAccountState())
     val addAccountState: StateFlow<AddAccountState> = _addAccountState.asStateFlow()
 
@@ -62,7 +62,6 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    // === ДОДАВАННЯ РАХУНКУ ===
 
     fun initAddAccountForm() {
         _addAccountState.value = AddAccountState()
@@ -94,11 +93,11 @@ class AccountViewModel @Inject constructor(
         _addAccountState.value = _addAccountState.value.copy(icon = icon)
     }
 
-    // збереження рахунку
+
     fun saveAccount(onSuccess: () -> Unit) {
         val state = _addAccountState.value
 
-        // валідація
+
         val nameError = when {
             state.name.isBlank() -> "Введіть назву рахунку"
             state.name.length < 2 -> "Назва має бути мінімум 2 символи"
@@ -121,7 +120,7 @@ class AccountViewModel @Inject constructor(
             return
         }
 
-        // зберігаємо рахунок
+
         viewModelScope.launch {
             try {
                 currentUserId.first { userId ->
@@ -136,7 +135,7 @@ class AccountViewModel @Inject constructor(
 
                     accountRepository.addAccount(account)
 
-                    // скидаємо форму та викликаємо callback
+
                     _addAccountState.value = AddAccountState()
                     onSuccess()
                     true
@@ -149,24 +148,24 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    // видалення рахунку
+
     fun deleteAccount(account: Account) {
         viewModelScope.launch {
             try {
                 accountRepository.deleteAccount(account)
             } catch (e: Exception) {
-                // можна додати обробку помилок
+
             }
         }
     }
 
-    // оновлення рахунку
+
     fun updateAccount(account: Account) {
         viewModelScope.launch {
             try {
                 accountRepository.updateAccount(account)
             } catch (e: Exception) {
-                // можна додати обробку помилок
+
             }
         }
     }

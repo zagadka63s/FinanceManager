@@ -45,7 +45,7 @@ fun RegisterScreen(
     var passwordVisible by remember { mutableStateOf(false) }
     var confirmPasswordVisible by remember { mutableStateOf(false) }
 
-    // якщо успішно зареєструвались - переходимо на головну
+
     LaunchedEffect(authState.isSuccess) {
         if (authState.isSuccess) {
             viewModel.resetAuthState()
@@ -74,7 +74,7 @@ fun RegisterScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // заголовок
+
             Text(
                 text = "Створити акаунт 🚀",
                 style = MaterialTheme.typography.displaySmall,
@@ -92,7 +92,7 @@ fun RegisterScreen(
 
             Spacer(modifier = Modifier.height(48.dp))
 
-            // біла картка з формою
+
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
@@ -105,7 +105,7 @@ fun RegisterScreen(
                     modifier = Modifier.padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // ім'я
+
                     OutlinedTextField(
                         value = registerForm.name,
                         onValueChange = { viewModel.onRegisterNameChange(it) },
@@ -136,7 +136,7 @@ fun RegisterScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // email
+
                     OutlinedTextField(
                         value = registerForm.email,
                         onValueChange = { viewModel.onRegisterEmailChange(it) },
@@ -167,7 +167,7 @@ fun RegisterScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // пароль
+
                     OutlinedTextField(
                         value = registerForm.password,
                         onValueChange = { viewModel.onRegisterPasswordChange(it) },
@@ -207,7 +207,7 @@ fun RegisterScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // підтвердження пароля
+
                     OutlinedTextField(
                         value = registerForm.confirmPassword,
                         onValueChange = { viewModel.onRegisterConfirmPasswordChange(it) },
@@ -250,7 +250,7 @@ fun RegisterScreen(
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // кнопка реєстрації
+
                     Button(
                         onClick = { viewModel.register() },
                         modifier = Modifier
@@ -276,7 +276,7 @@ fun RegisterScreen(
                         }
                     }
 
-                    // показуємо помилку
+
                     if (authState.error != null) {
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
@@ -291,7 +291,7 @@ fun RegisterScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // кнопка входу
+
             TextButton(onClick = onNavigateToLogin) {
                 Text(
                     text = "Вже є акаунт? ",

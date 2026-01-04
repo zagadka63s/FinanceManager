@@ -6,9 +6,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// сучасна типографія для фінансового додатку
+
 val Typography = Typography(
-    // великі заголовки (наприклад, баланс на головній)
+
     displayLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Bold,
@@ -31,7 +31,7 @@ val Typography = Typography(
         letterSpacing = 0.sp
     ),
 
-    // заголовки екранів
+
     headlineLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.SemiBold,
@@ -54,7 +54,7 @@ val Typography = Typography(
         letterSpacing = 0.sp
     ),
 
-    // підзаголовки
+
     titleLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.SemiBold,
@@ -77,7 +77,7 @@ val Typography = Typography(
         letterSpacing = 0.1.sp
     ),
 
-    // основний текст
+
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,
@@ -100,7 +100,7 @@ val Typography = Typography(
         letterSpacing = 0.4.sp
     ),
 
-    // підписи та мітки
+
     labelLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Medium,

@@ -32,7 +32,7 @@ data class TransactionEntity(
     val accountId: Long,
     val categoryId: Long,
     val amount: Double,
-    val date: Long, // timestamp для зручності
+    val date: Long,
     val note: String,
     val type: String
 )

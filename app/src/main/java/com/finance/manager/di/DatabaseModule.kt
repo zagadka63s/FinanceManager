@@ -26,10 +26,10 @@ object DatabaseModule {
             "finance_database"
         )
             .addCallback(AppDatabase.PrepopulateCallback(
-                // тут передаємо database після створення
+
                 Room.databaseBuilder(context, AppDatabase::class.java, "finance_database").build()
             ))
-            .fallbackToDestructiveMigration() // при зміні схеми пересоздаємо БД (для розробки)
+            .fallbackToDestructiveMigration()
             .build()
     }
 

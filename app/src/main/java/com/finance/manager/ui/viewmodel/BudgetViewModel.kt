@@ -16,16 +16,16 @@ import kotlinx.coroutines.launch
 import java.util.*
 import javax.inject.Inject
 
-// бюджет з поточними витратами
+
 data class BudgetWithSpent(
     val budget: Budget,
     val category: Category,
-    val currentSpent: Double,     // скільки вже витрачено
-    val percentage: Float,         // відсоток від ліміту (0-100+)
-    val isExceeded: Boolean        // чи перевищено ліміт
+    val currentSpent: Double,
+    val percentage: Float,
+    val isExceeded: Boolean
 )
 
-// стан форми додавання бюджету
+
 data class AddBudgetState(
     val selectedCategoryId: Long? = null,
     val limitAmount: String = "",
@@ -35,7 +35,7 @@ data class AddBudgetState(
     val amountError: String? = null
 )
 
-// стан UI
+
 data class BudgetUiState(
     val budgets: List<BudgetWithSpent> = emptyList(),
     val isLoading: Boolean = true
@@ -69,7 +69,7 @@ class BudgetViewModel @Inject constructor(
                     transactionRepository.getAllTransactions(userId),
                     categoryRepository.getAllCategories()
                 ) { budgets, transactions, categories ->
-                    // для кожного бюджету рахуємо поточні витрати
+
                     val budgetsWithSpent = budgets.map { budget ->
                         calculateBudgetSpent(budget, transactions, categories)
                     }
@@ -85,7 +85,7 @@ class BudgetViewModel @Inject constructor(
         }
     }
 
-    // розрахунок витрат для бюджету
+
     private fun calculateBudgetSpent(
         budget: Budget,
         allTransactions: List<com.finance.manager.domain.model.Transaction>,
@@ -100,10 +100,10 @@ class BudgetViewModel @Inject constructor(
                 type = TransactionType.EXPENSE
             )
 
-        // діапазон дат для періоду бюджету
+
         val (startDate, endDate) = getDateRangeForBudget(budget)
 
-        // фільтруємо транзакції по категорії та періоду
+
         val spent = allTransactions
             .filter { it.categoryId == budget.categoryId }
             .filter { it.type == TransactionType.EXPENSE }
@@ -127,14 +127,14 @@ class BudgetViewModel @Inject constructor(
         )
     }
 
-    // діапазон дат для бюджету
+
     private fun getDateRangeForBudget(budget: Budget): Pair<Date, Date> {
         val calendar = Calendar.getInstance()
         calendar.time = budget.startDate
 
         return when (budget.period) {
             BudgetPeriod.MONTH -> {
-                // початок місяця
+
                 calendar.set(Calendar.DAY_OF_MONTH, 1)
                 calendar.set(Calendar.HOUR_OF_DAY, 0)
                 calendar.set(Calendar.MINUTE, 0)
@@ -142,7 +142,7 @@ class BudgetViewModel @Inject constructor(
                 calendar.set(Calendar.MILLISECOND, 0)
                 val startDate = calendar.time
 
-                // кінець місяця
+
                 calendar.set(Calendar.DAY_OF_MONTH, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
                 calendar.set(Calendar.HOUR_OF_DAY, 23)
                 calendar.set(Calendar.MINUTE, 59)
@@ -152,7 +152,7 @@ class BudgetViewModel @Inject constructor(
                 Pair(startDate, endDate)
             }
             BudgetPeriod.WEEK -> {
-                // початок тижня
+
                 calendar.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
                 calendar.set(Calendar.HOUR_OF_DAY, 0)
                 calendar.set(Calendar.MINUTE, 0)
@@ -160,7 +160,7 @@ class BudgetViewModel @Inject constructor(
                 calendar.set(Calendar.MILLISECOND, 0)
                 val startDate = calendar.time
 
-                // кінець тижня
+
                 calendar.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY)
                 calendar.set(Calendar.HOUR_OF_DAY, 23)
                 calendar.set(Calendar.MINUTE, 59)
@@ -170,7 +170,7 @@ class BudgetViewModel @Inject constructor(
                 Pair(startDate, endDate)
             }
             BudgetPeriod.YEAR -> {
-                // початок року
+
                 calendar.set(Calendar.DAY_OF_YEAR, 1)
                 calendar.set(Calendar.HOUR_OF_DAY, 0)
                 calendar.set(Calendar.MINUTE, 0)
@@ -178,7 +178,7 @@ class BudgetViewModel @Inject constructor(
                 calendar.set(Calendar.MILLISECOND, 0)
                 val startDate = calendar.time
 
-                // кінець року
+
                 calendar.set(Calendar.DAY_OF_YEAR, calendar.getActualMaximum(Calendar.DAY_OF_YEAR))
                 calendar.set(Calendar.HOUR_OF_DAY, 23)
                 calendar.set(Calendar.MINUTE, 59)
@@ -190,10 +190,10 @@ class BudgetViewModel @Inject constructor(
         }
     }
 
-    // ініціалізація форми додавання бюджету
+
     fun initAddBudgetForm() {
         viewModelScope.launch {
-            // завантажуємо категорії витрат
+
             categoryRepository.getAllCategories().first { categories ->
                 val expenseCategories = categories.filter { it.type == TransactionType.EXPENSE }
                 _addBudgetState.value = AddBudgetState(
@@ -204,7 +204,7 @@ class BudgetViewModel @Inject constructor(
         }
     }
 
-    // зміна вибраної категорії
+
     fun onCategorySelect(categoryId: Long) {
         _addBudgetState.value = _addBudgetState.value.copy(
             selectedCategoryId = categoryId,
@@ -212,7 +212,7 @@ class BudgetViewModel @Inject constructor(
         )
     }
 
-    // зміна ліміту суми
+
     fun onLimitAmountChange(amount: String) {
         _addBudgetState.value = _addBudgetState.value.copy(
             limitAmount = amount,
@@ -220,17 +220,17 @@ class BudgetViewModel @Inject constructor(
         )
     }
 
-    // зміна періоду
+
     fun onPeriodChange(period: BudgetPeriod) {
         _addBudgetState.value = _addBudgetState.value.copy(period = period)
     }
 
-    // збереження бюджету
+
     fun saveBudget(onSuccess: () -> Unit) {
         viewModelScope.launch {
             val state = _addBudgetState.value
 
-            // валідація
+
             var hasError = false
 
             if (state.selectedCategoryId == null) {
@@ -248,14 +248,14 @@ class BudgetViewModel @Inject constructor(
 
             if (hasError) return@launch
 
-            // створюємо бюджет
+
             currentUserId.first { userId ->
                 val budget = Budget(
                     userId = userId,
                     categoryId = state.selectedCategoryId!!,
                     amount = amountValue!!,
                     period = state.period,
-                    startDate = Date() // поточна дата
+                    startDate = Date()
                 )
 
                 budgetRepository.addBudget(budget)
@@ -265,13 +265,13 @@ class BudgetViewModel @Inject constructor(
         }
     }
 
-    // видалення бюджету
+    
     fun deleteBudget(budget: Budget) {
         viewModelScope.launch {
             try {
                 budgetRepository.deleteBudget(budget)
             } catch (e: Exception) {
-                // обробка помилок
+
             }
         }
     }

@@ -55,7 +55,7 @@ private fun TopCategoryItem(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        // заголовок: позиція, назва, сума
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -65,7 +65,7 @@ private fun TopCategoryItem(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // номер позиції
+
                 Text(
                     text = "$position.",
                     style = MaterialTheme.typography.titleMedium,
@@ -73,7 +73,7 @@ private fun TopCategoryItem(
                     color = MaterialTheme.colorScheme.primary
                 )
 
-                // назва категорії
+
                 Text(
                     text = categoryExpense.category.name,
                     style = MaterialTheme.typography.bodyLarge,
@@ -81,7 +81,7 @@ private fun TopCategoryItem(
                 )
             }
 
-            // сума
+
             Text(
                 text = formatCurrency(categoryExpense.amount),
                 style = MaterialTheme.typography.bodyLarge,
@@ -90,7 +90,7 @@ private fun TopCategoryItem(
             )
         }
 
-        // progress bar
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -105,7 +105,7 @@ private fun TopCategoryItem(
                 trackColor = parseColor(categoryExpense.category.color).copy(alpha = 0.2f)
             )
 
-            // відсоток
+
             Text(
                 text = "${categoryExpense.percentage.toInt()}%",
                 style = MaterialTheme.typography.bodySmall,
@@ -116,14 +116,14 @@ private fun TopCategoryItem(
     }
 }
 
-// форматування валюти
+
 private fun formatCurrency(amount: Double): String {
     val formatter = NumberFormat.getCurrencyInstance(Locale("uk", "UA"))
     formatter.maximumFractionDigits = 0
     return formatter.format(amount)
 }
 
-// парсинг hex кольору
+
 private fun parseColor(colorString: String): Color {
     return try {
         Color(android.graphics.Color.parseColor(colorString))

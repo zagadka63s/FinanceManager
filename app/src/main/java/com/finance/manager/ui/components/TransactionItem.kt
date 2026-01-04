@@ -38,7 +38,7 @@ fun TransactionItem(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // іконка категорії
+
         Box(
             modifier = Modifier
                 .size(48.dp)
@@ -47,14 +47,14 @@ fun TransactionItem(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.Restaurant, // поки default, пізніше мапимо з categoryIcon
+                imageVector = Icons.Default.Restaurant,
                 contentDescription = categoryName,
                 tint = parseColor(categoryColor),
                 modifier = Modifier.size(24.dp)
             )
         }
 
-        // інформація про транзакцію
+
         Column(
             modifier = Modifier.weight(1f)
         ) {
@@ -71,14 +71,14 @@ fun TransactionItem(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // дата
+
                 Text(
                     text = formatDate(transaction.date),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                // нотатка, якщо є
+
                 if (transaction.note.isNotBlank()) {
                     Text(
                         text = "•",
@@ -95,7 +95,7 @@ fun TransactionItem(
             }
         }
 
-        // сума
+
         Text(
             text = formatAmount(transaction.amount, transaction.type),
             style = MaterialTheme.typography.titleLarge,
@@ -105,7 +105,7 @@ fun TransactionItem(
     }
 }
 
-// парсинг кольору з hex
+
 private fun parseColor(colorHex: String): Color {
     return try {
         Color(android.graphics.Color.parseColor(colorHex))
@@ -114,13 +114,13 @@ private fun parseColor(colorHex: String): Color {
     }
 }
 
-// форматування дати
+
 private fun formatDate(date: java.util.Date): String {
     val formatter = SimpleDateFormat("d MMM", Locale("uk", "UA"))
     return formatter.format(date)
 }
 
-// форматування суми з знаком
+
 private fun formatAmount(amount: Double, type: TransactionType): String {
     val formatter = NumberFormat.getCurrencyInstance(Locale("uk", "UA"))
     val formattedAmount = formatter.format(amount).replace("UAH", "₴")

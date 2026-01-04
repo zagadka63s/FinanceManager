@@ -14,27 +14,27 @@ class UserRepository @Inject constructor(
     private val userDao: UserDao
 ) {
 
-    // додаємо нового користувача
+
     suspend fun addUser(user: User): Long {
         return userDao.insert(user.toEntity())
     }
 
-    // реєстрація (синонім для addUser)
+
     suspend fun registerUser(user: User): Long {
         return addUser(user)
     }
 
-    // отримуємо користувача по email
+
     suspend fun getUserByEmail(email: String): User? {
         return userDao.getByEmail(email)?.toDomain()
     }
 
-    // отримуємо користувача по ID
+
     suspend fun getUserById(userId: Long): User? {
         return userDao.getById(userId)?.toDomain()
     }
 
-    // отримуємо всіх користувачів
+
     fun getAllUsers(): Flow<List<User>> {
         return userDao.getAll().map { entities ->
             entities.map { it.toDomain() }

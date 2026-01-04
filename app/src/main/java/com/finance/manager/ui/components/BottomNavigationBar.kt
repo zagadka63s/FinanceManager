@@ -15,7 +15,7 @@ fun BottomNavigationBar(
     navController: NavController,
     modifier: Modifier = Modifier
 ) {
-    // отримуємо поточний маршрут для підсвічування активного елемента
+
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
@@ -40,16 +40,16 @@ fun BottomNavigationBar(
                 },
                 selected = currentRoute == item.screen.route,
                 onClick = {
-                    // переходимо на екран, якщо він не поточний
+
                     if (currentRoute != item.screen.route) {
                         navController.navigate(item.screen.route) {
-                            // очищаємо стек до home, щоб не накопичувались екрани
+
                             popUpTo(navController.graph.startDestinationId) {
                                 saveState = true
                             }
-                            // уникаємо створення копій одного екрану
+
                             launchSingleTop = true
-                            // зберігаємо стан при перемиканні
+
                             restoreState = true
                         }
                     }

@@ -26,7 +26,7 @@ fun PieChart(
     modifier: Modifier = Modifier
 ) {
     if (data.isEmpty()) {
-        // якщо немає даних
+
         Box(
             modifier = modifier,
             contentAlignment = Alignment.Center
@@ -44,7 +44,7 @@ fun PieChart(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // кругова діаграма
+
         Canvas(
             modifier = Modifier
                 .size(200.dp)
@@ -55,13 +55,13 @@ fun PieChart(
             val centerX = size.width / 2
             val centerY = size.height / 2
 
-            var startAngle = -90f  // починаємо зверху
+            var startAngle = -90f
 
             data.forEach { categoryExpense ->
                 val sweepAngle = (categoryExpense.percentage / 100f) * 360f
                 val color = parseColor(categoryExpense.category.color)
 
-                // малюємо сегмент
+
                 drawArc(
                     color = color,
                     startAngle = startAngle,
@@ -71,7 +71,7 @@ fun PieChart(
                     size = Size(radius * 2, radius * 2)
                 )
 
-                // малюємо відсоток в центрі сегмента (якщо сегмент достатньо великий)
+
                 if (categoryExpense.percentage > 5f) {
                     val angle = Math.toRadians((startAngle + sweepAngle / 2).toDouble())
                     val textRadius = radius * 0.7
@@ -90,7 +90,7 @@ fun PieChart(
                         canvas.nativeCanvas.drawText(
                             "${categoryExpense.percentage.toInt()}%",
                             textX,
-                            textY + 12f,  // зсув для центрування
+                            textY + 12f,
                             paint
                         )
                     }
@@ -102,7 +102,7 @@ fun PieChart(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // легенда
+
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -113,7 +113,7 @@ fun PieChart(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // кольоровий квадратик
+
                     Box(
                         modifier = Modifier
                             .size(16.dp)
@@ -124,14 +124,14 @@ fun PieChart(
                         }
                     }
 
-                    // назва категорії
+
                     Text(
                         text = categoryExpense.category.name,
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f)
                     )
 
-                    // відсоток
+
                     Text(
                         text = "${categoryExpense.percentage.toInt()}%",
                         style = MaterialTheme.typography.bodyMedium,
@@ -143,7 +143,7 @@ fun PieChart(
     }
 }
 
-// парсинг hex кольору
+
 private fun parseColor(colorString: String): Color {
     return try {
         Color(android.graphics.Color.parseColor(colorString))

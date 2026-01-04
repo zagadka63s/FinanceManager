@@ -51,14 +51,14 @@ fun AddAccountDialog(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // заголовок
+
                 Text(
                     text = "Новий рахунок",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
 
-                // назва рахунку
+
                 OutlinedTextField(
                     value = state.name,
                     onValueChange = onNameChange,
@@ -74,7 +74,7 @@ fun AddAccountDialog(
                     shape = RoundedCornerShape(12.dp)
                 )
 
-                // початковий баланс
+
                 OutlinedTextField(
                     value = state.balance,
                     onValueChange = onBalanceChange,
@@ -92,7 +92,7 @@ fun AddAccountDialog(
                     shape = RoundedCornerShape(12.dp)
                 )
 
-                // тип рахунку
+
                 Column {
                     Text(
                         text = "Тип рахунку",
@@ -116,7 +116,7 @@ fun AddAccountDialog(
                     }
                 }
 
-                // вибір кольору
+
                 Column {
                     Text(
                         text = "Колір",
@@ -143,7 +143,7 @@ fun AddAccountDialog(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // кнопки
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -260,18 +260,18 @@ private fun ColorChip(
     }
 }
 
-// предзаполнені кольори для вибору
+
 private val predefinedColors = listOf(
-    "#667EEA", // фіолетовий
-    "#764BA2", // темно-фіолетовий
-    "#4ECDC4", // бірюзовий
-    "#44A08D", // зелено-бірюзовий
-    "#F093FB", // світло-рожевий
-    "#F5576C", // червоно-рожевий
-    "#FFA751", // помаранчевий
-    "#FFE259", // жовтий
-    "#667EEA", // повтор фіолетового
-    "#5F72FF", // синій
-    "#4CAF50", // зелений
-    "#FF6B6B"  // червоний
+    "#667EEA",
+    "#764BA2",
+    "#4ECDC4",
+    "#44A08D",
+    "#F093FB",
+    "#F5576C",
+    "#FFA751",
+    "#FFE259",
+    "#667EEA",
+    "#5F72FF",
+    "#4CAF50",
+    "#FF6B6B"
 )

@@ -18,6 +18,7 @@ import com.finance.manager.ui.components.AccountCard
 import com.finance.manager.ui.components.AddAccountDialog
 import com.finance.manager.ui.viewmodel.AccountViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountsScreen(
     viewModel: AccountViewModel = hiltViewModel()
@@ -26,7 +27,7 @@ fun AccountsScreen(
     val addAccountState by viewModel.addAccountState.collectAsState()
     var showDialog by remember { mutableStateOf(false) }
 
-    // ініціалізація форми при відкритті діалогу
+
     LaunchedEffect(showDialog) {
         if (showDialog) {
             viewModel.initAddAccountForm()
@@ -60,7 +61,7 @@ fun AccountsScreen(
         }
     ) { padding ->
         if (uiState.isLoading) {
-            // індикатор завантаження
+
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -70,7 +71,7 @@ fun AccountsScreen(
                 CircularProgressIndicator()
             }
         } else if (uiState.accounts.isEmpty()) {
-            // заглушка, якщо немає рахунків
+
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -96,7 +97,7 @@ fun AccountsScreen(
                 }
             }
         } else {
-            // grid рахунків (2 в ряд)
+
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 modifier = Modifier
@@ -110,15 +111,15 @@ fun AccountsScreen(
                     AccountCard(
                         account = account,
                         onClick = {
-                            // TODO: відкрити детальну інформацію про рахунок
-                            // поки що нічого не робимо
+
+
                         }
                     )
                 }
             }
         }
 
-        // діалог додавання рахунку
+
         if (showDialog) {
             AddAccountDialog(
                 state = addAccountState,

@@ -13,6 +13,6 @@ data class Transaction(
 )
 
 enum class TransactionType {
-    INCOME,   // дохід
-    EXPENSE   // витрата
+    INCOME,
+    EXPENSE
 }

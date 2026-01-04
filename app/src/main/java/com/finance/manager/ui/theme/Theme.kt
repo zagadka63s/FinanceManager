@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-// світла тема з фіолетово-бірюзовою палітрою
+
 private val LightColorScheme = lightColorScheme(
     primary = PrimaryLight,
     onPrimary = OnPrimaryLight,
@@ -27,7 +27,7 @@ private val LightColorScheme = lightColorScheme(
     onError = OnPrimaryLight
 )
 
-// темна тема з фіолетово-бірюзовою палітрою
+
 private val DarkColorScheme = darkColorScheme(
     primary = PrimaryDark,
     onPrimary = OnPrimaryDark,
@@ -57,7 +57,7 @@ fun FinanceManagerTheme(
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            // прозорий статус бар для сучасного вигляду
+
             window.statusBarColor = colorScheme.background.toArgb()
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
         }

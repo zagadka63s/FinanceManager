@@ -28,14 +28,14 @@ class MainActivity : ComponentActivity() {
                 val authViewModel: AuthViewModel = hiltViewModel()
                 val isLoggedIn by authViewModel.isLoggedIn.collectAsState(initial = false)
 
-                // отримуємо поточний маршрут
+
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = navBackStackEntry?.destination?.route
 
-                // визначаємо, чи показувати нижню навігацію
+
                 val showBottomBar = isLoggedIn && currentRoute != "login" && currentRoute != "register"
 
-                // стартовий екран залежить від статусу авторизації
+
                 val startDestination = if (isLoggedIn) Screen.Home.route else "login"
 
                 Scaffold(

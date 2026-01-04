@@ -48,7 +48,7 @@ fun TransactionsScreen(
                     )
                 )
 
-                // фільтри
+
                 FilterSection(
                     filters = uiState.filters,
                     categories = uiState.categories,
@@ -100,7 +100,7 @@ fun TransactionsScreen(
                 }
             }
         } else {
-            // групуємо транзакції по датах
+
             val groupedTransactions = uiState.transactions.groupByDate { it.date }
 
             LazyColumn(
@@ -110,7 +110,7 @@ fun TransactionsScreen(
                 contentPadding = PaddingValues(vertical = 8.dp)
             ) {
                 groupedTransactions.forEach { (dateGroup, transactions) ->
-                    // заголовок групи (дата)
+
                     item {
                         Text(
                             text = dateGroup,
@@ -121,7 +121,7 @@ fun TransactionsScreen(
                         )
                     }
 
-                    // транзакції в цій групі
+
                     items(
                         items = transactions,
                         key = { it.id }
@@ -130,7 +130,7 @@ fun TransactionsScreen(
                             transaction = transaction,
                             onDelete = { viewModel.deleteTransaction(transaction) },
                             content = {
-                                // отримуємо категорію для транзакції
+
                                 val category = uiState.categories.find { it.id == transaction.categoryId }
 
                                 TransactionItem(
@@ -147,7 +147,7 @@ fun TransactionsScreen(
                         )
                     }
 
-                    // відступ між групами
+
                     item {
                         Spacer(modifier = Modifier.height(8.dp))
                     }
@@ -197,6 +197,7 @@ private fun SwipeToDeleteItem(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FilterSection(
     filters: com.finance.manager.ui.viewmodel.TransactionFilters,
@@ -212,7 +213,7 @@ private fun FilterSection(
             .background(MaterialTheme.colorScheme.surface)
             .padding(vertical = 8.dp)
     ) {
-        // фільтр по типу (Всі / Доходи / Витрати)
+
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(horizontal = 16.dp),
@@ -243,7 +244,7 @@ private fun FilterSection(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // фільтр по періоду
+
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(horizontal = 16.dp),
@@ -279,7 +280,7 @@ private fun FilterSection(
             }
         }
 
-        // кнопка скидання фільтрів (якщо є активні)
+
         if (filters.type != null || filters.categoryId != null || filters.period != PeriodFilter.ALL) {
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(

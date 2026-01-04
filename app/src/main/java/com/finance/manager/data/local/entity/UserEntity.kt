@@ -12,10 +12,10 @@ data class UserEntity(
     val name: String,
     val email: String,
     val passwordHash: String,
-    val role: String // зберігаємо як string для простоти
+    val role: String
 )
 
-// конвертація з entity в domain модель
+
 fun UserEntity.toDomain() = User(
     id = id,
     name = name,
@@ -24,7 +24,7 @@ fun UserEntity.toDomain() = User(
     role = UserRole.valueOf(role)
 )
 
-// конвертація з domain моделі в entity
+
 fun User.toEntity() = UserEntity(
     id = id,
     name = name,

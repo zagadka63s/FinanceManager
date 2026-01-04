@@ -14,22 +14,22 @@ import kotlinx.coroutines.launch
 import java.util.*
 import javax.inject.Inject
 
-// фільтри періоду
+
 enum class PeriodFilter {
-    ALL,           // всі
-    THIS_WEEK,     // цього тижня
-    THIS_MONTH,    // цього місяця
-    LAST_MONTH     // минулого місяця
+    ALL,
+    THIS_WEEK,
+    THIS_MONTH,
+    LAST_MONTH
 }
 
-// стан фільтрів
+
 data class TransactionFilters(
-    val type: TransactionType? = null,  // null = всі
-    val categoryId: Long? = null,       // null = всі категорії
+    val type: TransactionType? = null,
+    val categoryId: Long? = null,
     val period: PeriodFilter = PeriodFilter.ALL
 )
 
-// стан UI
+
 data class TransactionsUiState(
     val transactions: List<Transaction> = emptyList(),
     val categories: List<Category> = emptyList(),
@@ -56,7 +56,6 @@ class TransactionsViewModel @Inject constructor(
     private fun loadData() {
         viewModelScope.launch {
             currentUserId.collectLatest { userId ->
-                // завантажуємо категорії та транзакції
                 combine(
                     transactionRepository.getAllTransactions(userId),
                     categoryRepository.getAllCategories()
@@ -75,24 +74,24 @@ class TransactionsViewModel @Inject constructor(
         }
     }
 
-    // застосування фільтрів
+
     private fun applyFilters(
         transactions: List<Transaction>,
         filters: TransactionFilters
     ): List<Transaction> {
         var filtered = transactions
 
-        // фільтр по типу
+
         if (filters.type != null) {
             filtered = filtered.filter { it.type == filters.type }
         }
 
-        // фільтр по категорії
+
         if (filters.categoryId != null) {
             filtered = filtered.filter { it.categoryId == filters.categoryId }
         }
 
-        // фільтр по періоду
+
         filtered = when (filters.period) {
             PeriodFilter.THIS_WEEK -> {
                 val (start, end) = getCurrentWeekDateRange()
@@ -109,29 +108,29 @@ class TransactionsViewModel @Inject constructor(
             PeriodFilter.ALL -> filtered
         }
 
-        // сортуємо по даті (новіші спочатку)
+
         return filtered.sortedByDescending { it.date }
     }
 
-    // зміна фільтру типу
+
     fun onTypeFilterChange(type: TransactionType?) {
         val newFilters = _uiState.value.filters.copy(type = type)
         updateFilters(newFilters)
     }
 
-    // зміна фільтру категорії
+
     fun onCategoryFilterChange(categoryId: Long?) {
         val newFilters = _uiState.value.filters.copy(categoryId = categoryId)
         updateFilters(newFilters)
     }
 
-    // зміна фільтру періоду
+
     fun onPeriodFilterChange(period: PeriodFilter) {
         val newFilters = _uiState.value.filters.copy(period = period)
         updateFilters(newFilters)
     }
 
-    // оновлення фільтрів
+
     private fun updateFilters(filters: TransactionFilters) {
         viewModelScope.launch {
             currentUserId.first { userId ->
@@ -148,27 +147,27 @@ class TransactionsViewModel @Inject constructor(
         }
     }
 
-    // видалення транзакції
+
     fun deleteTransaction(transaction: Transaction) {
         viewModelScope.launch {
             try {
                 transactionRepository.deleteTransaction(transaction)
             } catch (e: Exception) {
-                // обробка помилок
+
             }
         }
     }
 
-    // скидання фільтрів
+
     fun resetFilters() {
         updateFilters(TransactionFilters())
     }
 
-    // діапазон дат для поточного тижня
+
     private fun getCurrentWeekDateRange(): Pair<Date, Date> {
         val calendar = Calendar.getInstance()
 
-        // початок тижня (понеділок)
+
         calendar.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
         calendar.set(Calendar.HOUR_OF_DAY, 0)
         calendar.set(Calendar.MINUTE, 0)
@@ -176,7 +175,7 @@ class TransactionsViewModel @Inject constructor(
         calendar.set(Calendar.MILLISECOND, 0)
         val startDate = calendar.time
 
-        // кінець тижня (неділя)
+
         calendar.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY)
         calendar.set(Calendar.HOUR_OF_DAY, 23)
         calendar.set(Calendar.MINUTE, 59)
@@ -187,7 +186,7 @@ class TransactionsViewModel @Inject constructor(
         return Pair(startDate, endDate)
     }
 
-    // діапазон дат для поточного місяця
+
     private fun getCurrentMonthDateRange(): Pair<Date, Date> {
         val calendar = Calendar.getInstance()
 
@@ -208,7 +207,7 @@ class TransactionsViewModel @Inject constructor(
         return Pair(startDate, endDate)
     }
 
-    // діапазон дат для минулого місяця
+
     private fun getLastMonthDateRange(): Pair<Date, Date> {
         val calendar = Calendar.getInstance()
         calendar.add(Calendar.MONTH, -1)

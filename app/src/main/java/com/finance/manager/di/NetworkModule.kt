@@ -1,11 +1,9 @@
 package com.finance.manager.di
 
-import android.content.Context
-import com.finance.manager.data.local.AuthDataStore
+import com.finance.manager.data.remote.ApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -18,14 +16,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    // поки базова конфігурація, апі додамо пізніше
-    private const val BASE_URL = "http://10.0.2.2:8080/" // для емулятора Android
-
-    @Provides
-    @Singleton
-    fun provideAuthDataStore(@ApplicationContext context: Context): AuthDataStore {
-        return AuthDataStore(context)
-    }
+    private const val BASE_URL = "http://10.0.2.2:8080/"
 
     @Provides
     @Singleton
@@ -52,5 +43,9 @@ object NetworkModule {
             .build()
     }
 
-    // ApiService додамо пізніше в ШАГ 16
+    @Provides
+    @Singleton
+    fun provideApiService(retrofit: Retrofit): ApiService {
+        return retrofit.create(ApiService::class.java)
+    }
 }

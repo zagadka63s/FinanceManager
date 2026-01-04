@@ -40,7 +40,7 @@ fun MonthStatsCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // заголовок
+
             Text(
                 text = "Статистика за місяць",
                 style = MaterialTheme.typography.titleMedium,
@@ -48,12 +48,12 @@ fun MonthStatsCard(
                 color = MaterialTheme.colorScheme.onSurface
             )
 
-            // доходи та витрати
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // доходи
+
                 StatItem(
                     icon = Icons.Default.TrendingUp,
                     label = "Доходи",
@@ -63,7 +63,7 @@ fun MonthStatsCard(
                     modifier = Modifier.weight(1f)
                 )
 
-                // витрати
+
                 StatItem(
                     icon = Icons.Default.TrendingDown,
                     label = "Витрати",
@@ -74,7 +74,7 @@ fun MonthStatsCard(
                 )
             }
 
-            // різниця
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -148,7 +148,7 @@ private fun StatItem(
     }
 }
 
-// форматування суми
+
 private fun formatCurrency(amount: Double): String {
     val formatter = NumberFormat.getCurrencyInstance(Locale("uk", "UA"))
     return formatter.format(amount).replace("UAH", "₴")

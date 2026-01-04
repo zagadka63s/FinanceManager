@@ -17,6 +17,7 @@ import com.finance.manager.ui.components.AddBudgetDialog
 import com.finance.manager.ui.components.BudgetItem
 import com.finance.manager.ui.viewmodel.BudgetViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BudgetsScreen(
     viewModel: BudgetViewModel = hiltViewModel()
@@ -25,7 +26,7 @@ fun BudgetsScreen(
     val addBudgetState by viewModel.addBudgetState.collectAsState()
     var showDialog by remember { mutableStateOf(false) }
 
-    // ініціалізація форми при відкритті діалогу
+
     LaunchedEffect(showDialog) {
         if (showDialog) {
             viewModel.initAddBudgetForm()
@@ -59,7 +60,7 @@ fun BudgetsScreen(
         }
     ) { padding ->
         if (uiState.isLoading) {
-            // індикатор завантаження
+
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -69,7 +70,7 @@ fun BudgetsScreen(
                 CircularProgressIndicator()
             }
         } else if (uiState.budgets.isEmpty()) {
-            // заглушка, якщо немає бюджетів
+
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -100,7 +101,7 @@ fun BudgetsScreen(
                 }
             }
         } else {
-            // список бюджетів
+
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -120,14 +121,14 @@ fun BudgetsScreen(
                     )
                 }
 
-                // додатковий відступ знизу для FAB
+
                 item {
                     Spacer(modifier = Modifier.height(80.dp))
                 }
             }
         }
 
-        // діалог додавання бюджету
+
         if (showDialog) {
             AddBudgetDialog(
                 state = addBudgetState,

@@ -4,34 +4,34 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.graphics.vector.ImageVector
 
-// навігаційна структура додатку
+
 sealed class Screen(val route: String) {
-    // екран авторизації
+
     object Auth : Screen("auth")
 
-    // головна сторінка
+
     object Home : Screen("home")
 
-    // список транзакцій
+
     object Transactions : Screen("transactions")
 
-    // рахунки користувача
+
     object Accounts : Screen("accounts")
 
-    // статистика та графіки
+
     object Statistics : Screen("statistics")
 
-    // управління бюджетами
+
     object Budgets : Screen("budgets")
 
-    // профіль користувача
+
     object Profile : Screen("profile")
 
-    // панель адміністратора
+
     object AdminPanel : Screen("admin_panel")
 }
 
-// елементи нижньої навігації
+
 sealed class BottomNavItem(
     val screen: Screen,
     val title: String,
@@ -49,6 +49,12 @@ sealed class BottomNavItem(
         icon = Icons.Filled.List
     )
 
+    object Accounts : BottomNavItem(
+        screen = Screen.Accounts,
+        title = "Рахунки",
+        icon = Icons.Filled.AccountBalance
+    )
+
     object Statistics : BottomNavItem(
         screen = Screen.Statistics,
         title = "Статистика",
@@ -62,10 +68,11 @@ sealed class BottomNavItem(
     )
 }
 
-// список всіх елементів нижньої навігації
+
 val bottomNavItems = listOf(
     BottomNavItem.Home,
     BottomNavItem.Transactions,
+    BottomNavItem.Accounts,
     BottomNavItem.Statistics,
     BottomNavItem.Profile
 )

@@ -5,14 +5,14 @@ data class Account(
     val userId: Long,
     val name: String,
     val balance: Double,
-    val currency: String = "UAH", // за замовчуванням гривня
+    val currency: String = "UAH",
     val type: AccountType,
-    val color: String, // hex колір для градієнту
-    val icon: String // назва іконки
+    val color: String,
+    val icon: String
 )
 
 enum class AccountType {
-    CASH,      // готівка
-    CARD,      // картка
-    BANK       // банківський рахунок
+    CASH,
+    CARD,      
+    BANK
 }

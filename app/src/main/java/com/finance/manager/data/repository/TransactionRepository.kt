@@ -60,7 +60,7 @@ class TransactionRepository @Inject constructor(
         }
     }
 
-    // підрахунок суми за типом (доходи або витрати) за період
+
     fun getSumByType(
         userId: Long,
         type: TransactionType,

@@ -16,6 +16,7 @@ import androidx.compose.ui.window.Dialog
 import com.finance.manager.domain.model.BudgetPeriod
 import com.finance.manager.ui.viewmodel.AddBudgetState
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddBudgetDialog(
     state: AddBudgetState,
@@ -40,14 +41,14 @@ fun AddBudgetDialog(
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // заголовок
+
                 Text(
                     text = "Додати бюджет",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
 
-                // вибір категорії (тільки витрати)
+
                 Text(
                     text = "Категорія",
                     style = MaterialTheme.typography.titleSmall,
@@ -81,7 +82,7 @@ fun AddBudgetDialog(
                     )
                 }
 
-                // ліміт суми
+
                 OutlinedTextField(
                     value = state.limitAmount,
                     onValueChange = onLimitAmountChange,
@@ -92,7 +93,7 @@ fun AddBudgetDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                // вибір періоду
+
                 Text(
                     text = "Період",
                     style = MaterialTheme.typography.titleSmall,
@@ -103,7 +104,7 @@ fun AddBudgetDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    // поки що тільки місяць, можна додати тиждень/рік
+
                     FilterChip(
                         selected = state.period == BudgetPeriod.MONTH,
                         onClick = { onPeriodChange(BudgetPeriod.MONTH) },
@@ -120,7 +121,7 @@ fun AddBudgetDialog(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // кнопки
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -144,6 +145,7 @@ fun AddBudgetDialog(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CategoryChip(
     categoryName: String,
@@ -177,7 +179,7 @@ private fun CategoryChip(
     )
 }
 
-// маппінг іконки на емодзі
+
 private fun getCategoryEmoji(icon: String): String {
     return when (icon) {
         "restaurant" -> "🍽️"

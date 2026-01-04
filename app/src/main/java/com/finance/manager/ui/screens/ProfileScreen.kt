@@ -23,6 +23,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.finance.manager.ui.theme.*
 import com.finance.manager.ui.viewmodel.ProfileViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
     viewModel: ProfileViewModel = hiltViewModel(),
@@ -55,7 +56,7 @@ fun ProfileScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // аватар та інформація про користувача
+
             item {
                 UserInfoCard(
                     userName = uiState.userName,
@@ -63,7 +64,7 @@ fun ProfileScreen(
                 )
             }
 
-            // розділ налаштувань
+
             item {
                 Text(
                     text = "Налаштування",
@@ -73,7 +74,7 @@ fun ProfileScreen(
                 )
             }
 
-            // валюта
+
             item {
                 SettingItem(
                     icon = Icons.Default.AttachMoney,
@@ -83,7 +84,7 @@ fun ProfileScreen(
                 )
             }
 
-            // тема
+
             item {
                 SettingItem(
                     icon = Icons.Default.Palette,
@@ -93,18 +94,18 @@ fun ProfileScreen(
                 )
             }
 
-            // мова (поки не активна)
+
             item {
                 SettingItem(
                     icon = Icons.Default.Language,
                     title = "Мова",
                     subtitle = "Українська",
-                    onClick = { /* поки нічого */ },
+                    onClick = {  },
                     enabled = false
                 )
             }
 
-            // розділ інше
+
             item {
                 Text(
                     text = "Інше",
@@ -114,17 +115,17 @@ fun ProfileScreen(
                 )
             }
 
-            // про додаток
+
             item {
                 SettingItem(
                     icon = Icons.Default.Info,
                     title = "Про додаток",
                     subtitle = "Версія 1.0.0",
-                    onClick = { /* можна додати діалог з інформацією */ }
+                    onClick = {  }
                 )
             }
 
-            // вийти
+
             item {
                 SettingItem(
                     icon = Icons.Default.Logout,
@@ -135,14 +136,14 @@ fun ProfileScreen(
                 )
             }
 
-            // відступ знизу
+
             item {
                 Spacer(modifier = Modifier.height(32.dp))
             }
         }
     }
 
-    // діалог вибору валюти
+
     if (showCurrencyDialog) {
         CurrencySelectionDialog(
             currentCurrency = uiState.currency,
@@ -154,7 +155,7 @@ fun ProfileScreen(
         )
     }
 
-    // діалог вибору теми
+
     if (showThemeDialog) {
         ThemeSelectionDialog(
             currentTheme = uiState.theme,
@@ -166,7 +167,7 @@ fun ProfileScreen(
         )
     }
 
-    // діалог підтвердження виходу
+
     if (showLogoutDialog) {
         AlertDialog(
             onDismissRequest = { showLogoutDialog = false },
@@ -221,7 +222,7 @@ private fun UserInfoCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // аватар (placeholder з градієнтом)
+
             Box(
                 modifier = Modifier
                     .size(80.dp)
@@ -242,7 +243,7 @@ private fun UserInfoCard(
                 )
             }
 
-            // ім'я та email
+
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -289,7 +290,7 @@ private fun SettingItem(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // іконка
+
             Box(
                 modifier = Modifier
                     .size(48.dp)
@@ -312,7 +313,7 @@ private fun SettingItem(
                 )
             }
 
-            // текст
+
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -336,7 +337,7 @@ private fun SettingItem(
                 )
             }
 
-            // стрілка
+
             if (enabled && !isDestructive) {
                 Icon(
                     imageVector = Icons.Default.ChevronRight,
@@ -468,7 +469,7 @@ private fun ThemeSelectionDialog(
     )
 }
 
-// допоміжні функції для відображення назв
+
 private fun getCurrencyName(code: String): String = when (code) {
     "UAH" -> "Гривня (₴)"
     "USD" -> "Долар ($)"

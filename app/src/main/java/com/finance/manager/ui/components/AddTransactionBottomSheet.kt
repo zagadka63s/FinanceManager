@@ -58,7 +58,7 @@ fun AddTransactionBottomSheet(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // заголовок
+
             Text(
                 text = "Нова транзакція",
                 style = MaterialTheme.typography.headlineSmall,
@@ -66,7 +66,7 @@ fun AddTransactionBottomSheet(
                 modifier = Modifier.padding(bottom = 8.dp)
             )
 
-            // табы: витрата / дохід
+
             TabRow(
                 selectedTabIndex = if (state.type == TransactionType.EXPENSE) 0 else 1,
                 containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -129,7 +129,7 @@ fun AddTransactionBottomSheet(
                 }
             }
 
-            // поле суми
+
             OutlinedTextField(
                 value = state.amount,
                 onValueChange = onAmountChange,
@@ -148,7 +148,7 @@ fun AddTransactionBottomSheet(
                 shape = RoundedCornerShape(12.dp)
             )
 
-            // вибір рахунку
+
             Column {
                 Text(
                     text = "Рахунок",
@@ -189,7 +189,7 @@ fun AddTransactionBottomSheet(
                 }
             }
 
-            // вибір категорії
+
             Column {
                 Text(
                     text = "Категорія",
@@ -231,7 +231,7 @@ fun AddTransactionBottomSheet(
                 }
             }
 
-            // нотатка
+
             OutlinedTextField(
                 value = state.note,
                 onValueChange = onNoteChange,
@@ -242,7 +242,7 @@ fun AddTransactionBottomSheet(
                 shape = RoundedCornerShape(12.dp)
             )
 
-            // дата
+
             OutlinedTextField(
                 value = formatDate(state.date),
                 onValueChange = { },
@@ -251,10 +251,10 @@ fun AddTransactionBottomSheet(
                 modifier = Modifier.fillMaxWidth(),
                 readOnly = true,
                 shape = RoundedCornerShape(12.dp),
-                // TODO: додати date picker в наступній версії
+
             )
 
-            // кнопка зберегти
+
             Button(
                 onClick = onSave,
                 modifier = Modifier
@@ -354,7 +354,7 @@ private fun CategoryChip(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        // іконка категорії
+
         Box(
             modifier = Modifier
                 .size(36.dp)
@@ -363,14 +363,14 @@ private fun CategoryChip(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.Restaurant, // поки default, мапинг іконок додамо пізніше
+                imageVector = Icons.Default.Restaurant,
                 contentDescription = category.name,
                 tint = categoryColor,
                 modifier = Modifier.size(20.dp)
             )
         }
 
-        // назва категорії
+
         Text(
             text = category.name,
             style = MaterialTheme.typography.labelSmall,
@@ -381,7 +381,7 @@ private fun CategoryChip(
     }
 }
 
-// парсинг кольору з hex
+
 private fun parseColor(colorHex: String): Color {
     return try {
         Color(android.graphics.Color.parseColor(colorHex))
@@ -390,7 +390,7 @@ private fun parseColor(colorHex: String): Color {
     }
 }
 
-// форматування дати
+
 private fun formatDate(date: Date): String {
     val formatter = SimpleDateFormat("d MMMM yyyy", Locale("uk", "UA"))
     return formatter.format(date)

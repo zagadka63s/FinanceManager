@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 import java.util.*
 import javax.inject.Inject
 
-// стан головного екрану
+
 data class HomeUiState(
     val accounts: List<Account> = emptyList(),
     val totalBalance: Double = 0.0,
@@ -26,7 +26,7 @@ data class HomeUiState(
     val isLoading: Boolean = true
 )
 
-// стан форми додавання транзакції
+
 data class AddTransactionState(
     val type: TransactionType = TransactionType.EXPENSE,
     val amount: String = "",
@@ -48,10 +48,10 @@ class HomeViewModel @Inject constructor(
     private val authDataStore: AuthDataStore
 ) : ViewModel() {
 
-    // ID поточного користувача
+
     private val currentUserId: Flow<Long> = authDataStore.userId.map { it ?: 1L }
 
-    // стан UI
+
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
@@ -62,7 +62,7 @@ class HomeViewModel @Inject constructor(
     private fun loadData() {
         viewModelScope.launch {
             currentUserId.collectLatest { userId ->
-                // завантажуємо всі дані паралельно
+
                 combine(
                     accountRepository.getAllAccounts(userId),
                     transactionRepository.getRecentTransactions(userId, limit = 5),
@@ -84,12 +84,12 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    // підрахунок загального балансу
+
     private fun calculateTotalBalance(accounts: List<Account>): Double {
         return accounts.sumOf { it.balance }
     }
 
-    // отримуємо доходи за поточний місяць
+
     private fun getMonthIncomeFlow(userId: Long): Flow<Double> {
         val (startDate, endDate) = getCurrentMonthDateRange()
         return transactionRepository.getSumByType(
@@ -100,7 +100,7 @@ class HomeViewModel @Inject constructor(
         )
     }
 
-    // отримуємо витрати за поточний місяць
+
     private fun getMonthExpenseFlow(userId: Long): Flow<Double> {
         val (startDate, endDate) = getCurrentMonthDateRange()
         return transactionRepository.getSumByType(
@@ -111,11 +111,11 @@ class HomeViewModel @Inject constructor(
         )
     }
 
-    // отримуємо початок та кінець поточного місяця
+
     private fun getCurrentMonthDateRange(): Pair<Date, Date> {
         val calendar = Calendar.getInstance()
 
-        // початок місяця
+
         calendar.set(Calendar.DAY_OF_MONTH, 1)
         calendar.set(Calendar.HOUR_OF_DAY, 0)
         calendar.set(Calendar.MINUTE, 0)
@@ -123,7 +123,7 @@ class HomeViewModel @Inject constructor(
         calendar.set(Calendar.MILLISECOND, 0)
         val startDate = calendar.time
 
-        // кінець місяця
+
         calendar.set(Calendar.DAY_OF_MONTH, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
         calendar.set(Calendar.HOUR_OF_DAY, 23)
         calendar.set(Calendar.MINUTE, 59)
@@ -134,23 +134,21 @@ class HomeViewModel @Inject constructor(
         return Pair(startDate, endDate)
     }
 
-    // оновлення даних (pull to refresh)
+
     fun refresh() {
         _uiState.value = _uiState.value.copy(isLoading = true)
         loadData()
     }
 
-    // === ДОДАВАННЯ ТРАНЗАКЦІЇ ===
 
-    // стан форми додавання транзакції
     private val _addTransactionState = MutableStateFlow(AddTransactionState())
     val addTransactionState: StateFlow<AddTransactionState> = _addTransactionState.asStateFlow()
 
-    // завантажуємо категорії при зміні типу
+
     fun onTransactionTypeChange(type: TransactionType) {
         _addTransactionState.value = _addTransactionState.value.copy(
             type = type,
-            selectedCategoryId = null // скидаємо вибрану категорію при зміні типу
+            selectedCategoryId = null
         )
         loadCategoriesForType(type)
     }
@@ -165,12 +163,12 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    // ініціалізація форми (при відкритті bottom sheet)
+
     fun initAddTransactionForm() {
         _addTransactionState.value = AddTransactionState()
         loadCategoriesForType(TransactionType.EXPENSE)
 
-        // вибираємо перший рахунок за замовчуванням
+
         viewModelScope.launch {
             currentUserId.collectLatest { userId ->
                 accountRepository.getAllAccounts(userId).collectLatest { accounts ->
@@ -213,11 +211,11 @@ class HomeViewModel @Inject constructor(
         _addTransactionState.value = _addTransactionState.value.copy(date = date)
     }
 
-    // збереження транзакції
+
     fun saveTransaction(onSuccess: () -> Unit) {
         val state = _addTransactionState.value
 
-        // валідація
+
         val amountValue = state.amount.toDoubleOrNull()
         val amountError = when {
             state.amount.isBlank() -> "Введіть суму"
@@ -238,7 +236,7 @@ class HomeViewModel @Inject constructor(
             return
         }
 
-        // зберігаємо транзакцію
+
         viewModelScope.launch {
             try {
                 currentUserId.first { userId ->
@@ -253,7 +251,7 @@ class HomeViewModel @Inject constructor(
 
                     transactionRepository.addTransaction(transaction)
 
-                    // оновлюємо баланс рахунку
+
                     val account = accountRepository.getAccountById(state.selectedAccountId!!)
                     if (account != null) {
                         val newBalance = if (state.type == TransactionType.INCOME) {
@@ -264,7 +262,7 @@ class HomeViewModel @Inject constructor(
                         accountRepository.updateAccount(account.copy(balance = newBalance))
                     }
 
-                    // скидаємо форму та викликаємо callback
+
                     _addTransactionState.value = AddTransactionState()
                     onSuccess()
                     true

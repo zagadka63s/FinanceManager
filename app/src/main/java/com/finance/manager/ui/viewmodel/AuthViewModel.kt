@@ -1,5 +1,6 @@
 package com.finance.manager.ui.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.finance.manager.data.local.AuthDataStore
@@ -12,14 +13,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-// стан авторизації
+
 data class AuthState(
     val isLoading: Boolean = false,
     val error: String? = null,
     val isSuccess: Boolean = false
 )
 
-// стан форми логіну
+
 data class LoginFormState(
     val email: String = "",
     val password: String = "",
@@ -27,7 +28,7 @@ data class LoginFormState(
     val passwordError: String? = null
 )
 
-// стан форми реєстрації
+
 data class RegisterFormState(
     val name: String = "",
     val email: String = "",
@@ -42,7 +43,8 @@ data class RegisterFormState(
 @HiltViewModel
 class AuthViewModel @Inject constructor(
     private val authDataStore: AuthDataStore,
-    private val userRepository: UserRepository
+    private val userRepository: UserRepository,
+    private val apiService: com.finance.manager.data.remote.ApiService
 ) : ViewModel() {
 
     private val _authState = MutableStateFlow(AuthState())
@@ -54,10 +56,9 @@ class AuthViewModel @Inject constructor(
     private val _registerForm = MutableStateFlow(RegisterFormState())
     val registerForm: StateFlow<RegisterFormState> = _registerForm.asStateFlow()
 
-    // перевірка, чи користувач залогінений
+
     val isLoggedIn = authDataStore.isLoggedIn
 
-    // === LOGIN ===
 
     fun onLoginEmailChange(email: String) {
         _loginForm.value = _loginForm.value.copy(
@@ -74,7 +75,7 @@ class AuthViewModel @Inject constructor(
     }
 
     fun login() {
-        // валідація
+
         val emailError = validateEmail(_loginForm.value.email)
         val passwordError = validatePassword(_loginForm.value.password)
 
@@ -90,31 +91,41 @@ class AuthViewModel @Inject constructor(
             _authState.value = AuthState(isLoading = true)
 
             try {
-                // поки без сервера - просто імітуємо вхід
-                delay(1000) // імітація запиту
+                Log.d("AuthViewModel", "Відправляємо запит на сервер для логіну: ${_loginForm.value.email}")
 
-                // перевіряємо, чи є користувач в локальній БД
-                val user = userRepository.getUserByEmail(_loginForm.value.email)
 
-                if (user != null) {
-                    // TODO: пізніше додамо перевірку пароля (bcrypt)
-                    // зберігаємо дані в datastore
+                val request = com.finance.manager.data.remote.dto.LoginRequest(
+                    email = _loginForm.value.email,
+                    password = _loginForm.value.password
+                )
+
+                val response = apiService.login(request)
+
+                if (response.isSuccessful && response.body() != null) {
+                    val loginResponse = response.body()!!
+                    Log.d("AuthViewModel", "Успішний логін! Token: ${loginResponse.token}")
+
+
                     authDataStore.saveUserData(
-                        userId = user.id,
-                        email = user.email,
-                        name = user.name
+                        userId = loginResponse.user.id,
+                        email = loginResponse.user.email,
+                        name = loginResponse.user.name
                     )
+
+
                     _authState.value = AuthState(isSuccess = true)
                 } else {
-                    _authState.value = AuthState(error = "Користувача не знайдено")
+                    val errorMessage = response.errorBody()?.string() ?: "Невірний email або пароль"
+                    Log.e("AuthViewModel", "Помилка логіну: $errorMessage")
+                    _authState.value = AuthState(error = "Невірний email або пароль")
                 }
             } catch (e: Exception) {
-                _authState.value = AuthState(error = "Помилка входу: ${e.message}")
+                Log.e("AuthViewModel", "Помилка входу", e)
+                _authState.value = AuthState(error = "Помилка з'єднання з сервером: ${e.message}")
             }
         }
     }
 
-    // === REGISTER ===
 
     fun onRegisterNameChange(name: String) {
         _registerForm.value = _registerForm.value.copy(
@@ -145,7 +156,7 @@ class AuthViewModel @Inject constructor(
     }
 
     fun register() {
-        // валідація
+
         val nameError = validateName(_registerForm.value.name)
         val emailError = validateEmail(_registerForm.value.email)
         val passwordError = validatePassword(_registerForm.value.password)
@@ -168,41 +179,42 @@ class AuthViewModel @Inject constructor(
             _authState.value = AuthState(isLoading = true)
 
             try {
-                // імітація запиту
-                delay(1000)
+                Log.d("AuthViewModel", "Відправляємо запит на сервер для реєстрації: ${_registerForm.value.email}")
 
-                // перевіряємо, чи є вже такий email
-                val existingUser = userRepository.getUserByEmail(_registerForm.value.email)
 
-                if (existingUser != null) {
-                    _authState.value = AuthState(error = "Користувач з таким email вже існує")
-                    return@launch
-                }
-
-                // створюємо користувача (поки без хешування пароля)
-                val newUser = com.finance.manager.domain.model.User(
+                val request = com.finance.manager.data.remote.dto.RegisterRequest(
                     name = _registerForm.value.name,
                     email = _registerForm.value.email,
-                    passwordHash = _registerForm.value.password // TODO: хешувати в ШАГ 14
+                    password = _registerForm.value.password
                 )
 
-                val userId = userRepository.addUser(newUser)
+                val response = apiService.register(request)
 
-                // зберігаємо дані в datastore
-                authDataStore.saveUserData(
-                    userId = userId,
-                    email = newUser.email,
-                    name = newUser.name
-                )
+                if (response.isSuccessful && response.body() != null) {
+                    val registerResponse = response.body()!!
+                    Log.d("AuthViewModel", "Успішна реєстрація! Token: ${registerResponse.token}")
 
-                _authState.value = AuthState(isSuccess = true)
+
+                    authDataStore.saveUserData(
+                        userId = registerResponse.user.id,
+                        email = registerResponse.user.email,
+                        name = registerResponse.user.name
+                    )
+
+
+                    _authState.value = AuthState(isSuccess = true)
+                } else {
+                    val errorMessage = response.errorBody()?.string() ?: "Помилка реєстрації"
+                    Log.e("AuthViewModel", "Помилка реєстрації: $errorMessage")
+                    _authState.value = AuthState(error = "Користувач з таким email вже існує")
+                }
             } catch (e: Exception) {
-                _authState.value = AuthState(error = "Помилка реєстрації: ${e.message}")
+                Log.e("AuthViewModel", "Помилка реєстрації", e)
+                _authState.value = AuthState(error = "Помилка з'єднання з сервером: ${e.message}")
             }
         }
     }
 
-    // === ВАЛІДАЦІЯ ===
 
     private fun validateEmail(email: String): String? {
         return when {
@@ -236,12 +248,12 @@ class AuthViewModel @Inject constructor(
         }
     }
 
-    // скидання стану
+
     fun resetAuthState() {
         _authState.value = AuthState()
     }
 
-    // вихід
+
     fun logout() {
         viewModelScope.launch {
             authDataStore.logout()

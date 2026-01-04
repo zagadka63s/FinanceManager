@@ -23,6 +23,7 @@ import com.finance.manager.ui.viewmodel.StatisticsViewModel
 import java.text.NumberFormat
 import java.util.*
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatisticsScreen(
     viewModel: StatisticsViewModel = hiltViewModel()
@@ -61,7 +62,7 @@ fun StatisticsScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // вибір періоду (tabs)
+
                 item {
                     PeriodSelector(
                         selectedPeriod = uiState.period,
@@ -69,7 +70,7 @@ fun StatisticsScreen(
                     )
                 }
 
-                // загальна статистика (доходи, витрати, різниця)
+
                 item {
                     TotalStatsCard(
                         totalIncome = uiState.totalStats.totalIncome,
@@ -78,7 +79,7 @@ fun StatisticsScreen(
                     )
                 }
 
-                // кругова діаграма витрат по категоріях
+
                 item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -102,7 +103,7 @@ fun StatisticsScreen(
                     }
                 }
 
-                // стовпчикова діаграма доходи vs витрати
+
                 item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -126,7 +127,7 @@ fun StatisticsScreen(
                     }
                 }
 
-                // топ-5 категорій витрат
+
                 item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -257,7 +258,7 @@ private fun TotalStatsCard(
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.2f)
             )
 
-            // доходи
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -276,7 +277,7 @@ private fun TotalStatsCard(
                 )
             }
 
-            // витрати
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -299,7 +300,7 @@ private fun TotalStatsCard(
                 color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.2f)
             )
 
-            // різниця
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -322,7 +323,7 @@ private fun TotalStatsCard(
     }
 }
 
-// форматування валюти
+
 private fun formatCurrency(amount: Double): String {
     val formatter = NumberFormat.getCurrencyInstance(Locale("uk", "UA"))
     formatter.maximumFractionDigits = 0

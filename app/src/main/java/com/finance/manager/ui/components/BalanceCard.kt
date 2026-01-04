@@ -53,7 +53,7 @@ fun BalanceCard(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                // заголовок
+
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -71,7 +71,7 @@ fun BalanceCard(
                     )
                 }
 
-                // сума балансу
+
                 Column {
                     Text(
                         text = formatCurrency(balance),
@@ -93,7 +93,7 @@ fun BalanceCard(
     }
 }
 
-// форматування суми в гривні
+
 private fun formatCurrency(amount: Double): String {
     val formatter = NumberFormat.getCurrencyInstance(Locale("uk", "UA"))
     return formatter.format(amount).replace("UAH", "₴")

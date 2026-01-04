@@ -28,7 +28,7 @@ fun BudgetItem(
     val isExceeded = budgetWithSpent.isExceeded
     val percentage = budgetWithSpent.percentage.coerceAtMost(100f)
 
-    // колір progress bar (червоний якщо перевищено, інакше градієнт)
+
     val progressColor = if (isExceeded) {
         ExpenseColor
     } else {
@@ -54,7 +54,7 @@ fun BudgetItem(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // заголовок: назва категорії та кнопка видалення
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -79,7 +79,7 @@ fun BudgetItem(
                 }
             }
 
-            // витрачено / ліміт
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -99,7 +99,7 @@ fun BudgetItem(
                 )
             }
 
-            // progress bar
+
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -114,7 +114,7 @@ fun BudgetItem(
                     trackColor = progressColor.copy(alpha = 0.2f)
                 )
 
-                // відсоток та статус
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -154,7 +154,7 @@ fun BudgetItem(
     }
 }
 
-// форматування валюти
+
 private fun formatCurrency(amount: Double): String {
     val formatter = NumberFormat.getCurrencyInstance(Locale("uk", "UA"))
     formatter.maximumFractionDigits = 0

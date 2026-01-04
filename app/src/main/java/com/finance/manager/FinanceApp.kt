@@ -8,6 +8,6 @@ class FinanceApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // тут можна додати ініціалізацію, якщо потрібно
+
     }
 }
