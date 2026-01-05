@@ -23,6 +23,9 @@ class TransactionRepository @Inject constructor(
     }
 
     suspend fun addTransaction(transaction: Transaction): Long {
+        if (transaction.amount <= 0) {
+            throw IllegalArgumentException("Transaction amount must be greater than 0")
+        }
         return transactionDao.insert(transaction.toEntity())
     }
 

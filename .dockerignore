@@ -1,0 +1,57 @@
+# Gradle
+.gradle/
+build/
+bin/
+out/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# Android
+app/
+
+# IDE
+.idea/
+.vscode/
+.claude/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local properties
+local.properties
+
+# Git
+.git/
+.gitignore
+
+# Logs
+*.log
+
+# Test results
+server/build/test-results/
+server/build/reports/
+
+# Kotlin
+*.kotlin_module
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+nul
+
+# Documentation
+*.md
+*.pdf
+*.docx
+
+# Docker
+Dockerfile
+.dockerignore
